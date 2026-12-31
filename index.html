@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>강남회원권 가이드</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="(주)강남회원권 가이드 — 좋은 회원권은 타이밍, 실거래가로 딱 짚어 드립니다">
+<meta property="og:description" content="회원제 119종·특수매물 8종 매도·매수 호가 비교, 취득·양도세 계산기, 준비 서류 체크표, 김규하 팀장 1:1 직통 상담(010-8885-5065)">
+<meta name="description" content="회원제 119종·특수매물 8종 매도·매수 호가 비교, 취득·양도세 계산기, 준비 서류 체크표, 김규하 팀장 1:1 직통 상담(010-8885-5065)">
+<style>
+/*
+  Design Exploration (3 distinct physical metaphors):
+  1. Fairway Deep-Green & Warm Ivory Yardage Book (chosen): 짙은 페어웨이 그린 커버(#10261C)와 웜 아이보리 종이(#F6F4EE), 샴페인 골드(#B9965B) 인덱스 라인으로 클럽 전문가가 직접 건네는 가이드북의 품격을 담음.
+  2. Gangnam Private Lounge Bronze & Charcoal: 어두운 금속과 가죽 느낌의 프라이빗 라운지 보드.
+  3. Clean White Clubhouse Reception: 밝은 화이트 리셉션 안내판.
+  Chosen because golf membership consultation benefits from authoritative, calm, heritage yardage-book clarity rather than generic app cards.
+*/
+:root {
+  --bg: #F6F4EE;
+  --surface: #FFFFFF;
+  --surface-alt: #EFECE4;
+  --hero-bg: #10261C;
+  --hero-surface: #183628;
+  --hero-text: #F7F4EC;
+  --hero-muted: #B8C4BC;
+  --ink: #1A231E;
+  --ink-muted: #55615A;
+  --border: #DDD7C9;
+  --accent: #1B4D36;
+  --accent-ink: #FFFFFF;
+  --gold: #A88246;
+  --gold-soft: #F3EBDC;
+  --danger: #B34033;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 10px rgba(16, 38, 28, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1813;
+    --surface: #15241D;
+    --surface-alt: #1C2F26;
+    --hero-bg: #09120E;
+    --hero-surface: #13231B;
+    --hero-text: #F4F1E8;
+    --hero-muted: #9EB0A5;
+    --ink: #F2EFE7;
+    --ink-muted: #A9B5AE;
+    --border: #273D32;
+    --accent: #C7A468;
+    --accent-ink: #102119;
+    --gold: #C7A468;
+    --gold-soft: #262E25;
+    --danger: #E07A6E;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Hero Yardage Book Cover */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  padding: calc(18px + env(safe-area-inset-top)) 0 24px;
+  border-bottom: 2px solid var(--gold);
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.brand {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--hero-text);
+}
+.brand span { color: #D4B47C; font-weight: 600; }
+.price-mode-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 180, 124, 0.55);
+  background: var(--hero-surface);
+  color: #E7CFA2;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.price-mode-btn:active { transform: scale(0.97); }
+.hero h1 {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: clamp(24px, 5.8vw, 34px);
+  line-height: 1.28;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--hero-muted);
+  max-width: 58ch;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  background: var(--hero-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 11px 6px;
+  min-height: 62px;
+  color: inherit;
+}
+.metric-val {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #F8F5EE;
+}
+.metric-label {
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--hero-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.hero-cta {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cta-call, .cta-ask {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 10px 10px;
+  white-space: nowrap;
+}
+.cta-call {
+  background: #D4B47C;
+  color: #10261C;
+  border: 1px solid #D4B47C;
+}
+.cta-ask {
+  background: transparent;
+  color: #F7F4EC;
+  border: 1px solid rgba(212, 180, 124, 0.7);
+}
+.cta-call:active, .cta-ask:active { transform: scale(0.98); }
+.consult-banner {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.consult-banner-txt {
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 0;
+}
+.consult-banner-txt strong { display: block; font-size: 13.5px; margin-bottom: 1px; }
+.consult-banner-btn {
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 42px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quick-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 928px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+  z-index: 55;
+}
+.quick-bar.hidden { display: none; }
+.qb-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.qb-call {
+  background: var(--hero-bg);
+  color: #E7CFA2;
+  border: 1.5px solid var(--gold);
+}
+.qb-ask {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--accent);
+}
+.metric-val {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #F8F5EE;
+}
+.metric-label {
+  font-size: 11px;
+  color: var(--hero-muted);
+  margin-top: 2px;
+}
+
+/* Sticky Section Tabs */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  min-height: 44px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nav-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.nav-tab .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #10261C;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+/* Anonymous / Corp Cards */
+.corp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 680px) {
+  .corp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.corp-card {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.corp-card:active { transform: scale(0.99); border-color: var(--gold); }
+.corp-card-name { font-size: 14.5px; font-weight: 700; }
+.corp-card-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+.corp-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.corp-badge.t1 { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
+.corp-badge.t2 { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+.corp-points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (min-width: 680px) {
+  .corp-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.corp-pt {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.corp-pt strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+
+/* Sections */
+.section { display: none; padding: 20px 0 8px; }
+.section.active { display: block; }
+.sec-title {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 21px;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.sec-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* Filters */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.input, .select, .textarea {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+}
+.textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.input:focus, .select:focus, .textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: -1px;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chip-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  min-height: 38px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.chip.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+.count-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+/* Club List */
+.club-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 680px) {
+  .club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.club-card {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.club-card:active { transform: scale(0.99); }
+.club-card.selected {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+.club-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.club-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.club-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.pick-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.club-card.selected .pick-pill {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.price-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.p-item { text-align: center; }
+.p-item .p-lbl { font-size: 11px; color: var(--ink-muted); }
+.p-item .p-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.p-hidden {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Comparison Table */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.comp-table-wrap { overflow-x: auto; }
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 300px;
+}
+.comp-table th, .comp-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.comp-table th {
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+.comp-table td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.empty-box {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Calculator */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+.seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 8px;
+  border-radius: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.field-hint { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.check-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+.result-box {
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+}
+.res-main-lbl { font-size: 12.5px; color: var(--hero-muted); }
+.res-main-val {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 12px;
+  color: #E7CFA2;
+}
+.res-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 5px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.res-line span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Checklist & FAQ */
+.doc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  min-height: 48px;
+}
+.doc-item:last-child { border-bottom: none; }
+.doc-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.doc-item.done .doc-text { text-decoration: line-through; color: var(--ink-muted); }
+.doc-text { font-size: 14px; font-weight: 600; }
+.doc-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+details.faq {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+}
+details.faq:last-child { border-bottom: none; }
+details.faq summary {
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 12px 0;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: "+"; font-size: 18px; color: var(--gold); }
+details.faq[open] summary::after { content: "−"; }
+details.faq p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* Process */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (min-width: 680px) {
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.step-num { font-size: 11px; font-weight: 800; color: var(--gold); }
+.step-title { font-size: 14px; font-weight: 700; margin: 2px 0 4px; }
+.step-desc { font-size: 12px; color: var(--ink-muted); margin: 0; }
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+  appearance: none;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  min-height: 48px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Floating Compare Bar */
+.float-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 928px;
+  margin: 0 auto;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  z-index: 60;
+}
+.float-bar.hidden { display: none; }
+.float-info { font-size: 13px; min-width: 0; }
+.float-info strong { color: #E7CFA2; }
+.float-names {
+  font-size: 12px;
+  color: var(--hero-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.float-btn {
+  appearance: none;
+  border: none;
+  background: #D4B47C;
+  color: #10261C;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 10px;
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: #1A231E;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.toast.show { opacity: 1; }
+
+.note-sm {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.contact-strip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+.contact-strip strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">(주)강남회원권 <span>· 김규하 팀장</span></div>
+      <button type="button" class="price-mode-btn" id="priceModeBtn">호가 공개 중</button>
+    </div>
+    <h1>좋은 회원권은 타이밍,<br>실거래가로 딱 짚어 드립니다.</h1>
+    <p class="hero-sub">회원제 119종 · 특수매물 8종의 매도·매수 호가 비교부터 취득·양도세 계산, 급매 확인까지 한 번에 정리해 드립니다.</p>
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-val">119종</div>
+        <div class="metric-label">회원제 골프장</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">8종</div>
+        <div class="metric-label">특수매물</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">12.30</div>
+        <div class="metric-label">시세 기준일</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a class="cta-call" href="tel:01088855065">📞 010-8885-5065</a>
+      <button type="button" class="cta-ask" id="heroConsultBtn">1:1 맞춤 상담</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav-tabs" aria-label="메뉴">
+    <button type="button" class="nav-tab active" data-tab="find">종목 찾기</button>
+    <button type="button" class="nav-tab" data-tab="corp">무기명 · 법인</button>
+    <button type="button" class="nav-tab" data-tab="compare">비교함 <span class="badge" id="compCount">0</span></button>
+    <button type="button" class="nav-tab" data-tab="tax">세금 계산기</button>
+    <button type="button" class="nav-tab" data-tab="guide">서류 · FAQ</button>
+    <button type="button" class="nav-tab" data-tab="consult">상담 · 문의</button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <!-- 1. 종목 찾기 -->
+  <section class="section active" id="sec-find">
+    <h2 class="sec-title">내 조건에 맞는 골프장 찾기</h2>
+    <p class="sec-desc">종목을 탭하면 최대 3곳까지 비교함에 담깁니다. (단위: 만 원, 참고 호가 기준)</p>
+
+    <div class="search-row">
+      <input type="search" class="input" id="searchInput" placeholder="골프장 이름 검색 (예: 88, 남부, 뉴서울, 신원)">
+    </div>
+
+    <div class="filter-grid">
+      <select class="select" id="budgetSelect" aria-label="예산대">
+        <option value="all">예산대 전체</option>
+        <option value="u1">1억 미만</option>
+        <option value="1to3">1억 ~ 3억 미만</option>
+        <option value="3to10">3억 ~ 10억 미만</option>
+        <option value="o10">10억 이상</option>
+      </select>
+      <select class="select" id="sortSelect" aria-label="정렬">
+        <option value="name">이름순</option>
+        <option value="ask_asc">매도호가 낮은순</option>
+        <option value="ask_desc">매도호가 높은순</option>
+      </select>
+    </div>
+
+    <div class="chip-row" id="regionChips"></div>
+
+    <div class="count-line">
+      <span id="resultCount">검색 결과 0종</span>
+      <label class="check-row" style="min-height:auto; gap:6px; font-size:12.5px;">
+        <input type="checkbox" id="onlyPriced" style="width:16px; height:16px;"> 호가 있는 종목만
+      </label>
+    </div>
+
+    <div class="club-grid" id="clubGrid"></div>
+
+    <div class="consult-banner">
+      <div class="consult-banner-txt">
+        <strong>실매물·급매 호가는 상담 시 개별 안내</strong>
+        예산과 라운드 패턴을 알려주시면 3곳으로 추려 드려요.
+      </div>
+      <a class="consult-banner-btn" href="tel:01088855065">전화 상담</a>
+    </div>
+
+    <p class="note-sm">* 매도·매수 호가는 2026-12-30 KGMDA 매물장 기준 참고치이며, 실제 거래가는 매물 조건·분양가·시기별로 달라질 수 있습니다. 상단 버튼으로 고객 공유 시 호가를 숨길 수 있습니다.</p>
+  </section>
+
+  <!-- 1-2. 무기명 · 법인 -->
+  <section class="section" id="sec-corp">
+    <h2 class="sec-title">무기명 · 법인 회원권</h2>
+    <p class="sec-desc">임직원·접대용으로 인기 높은 무기명·위임 가능 23곳과 특수매물 8종입니다. 구장을 누르면 바로 상담 문구에 담깁니다.</p>
+
+    <div class="corp-points">
+      <div class="corp-pt"><strong>부가세 · 손비 처리</strong>세금계산서 수취 시 부가세 공제 여부와 법인 비용 처리를 함께 검토합니다.</div>
+      <div class="corp-pt"><strong>위임 · 동반 규정</strong>분양 차수·구좌별 증서에 따라 4인 전원 위임 및 주말 횟수가 다릅니다.</div>
+      <div class="corp-pt"><strong>비공개 실매물</strong>무기명·법인 매물은 공개 장터에 없는 경우가 많아 개별 매칭해 드립니다.</div>
+    </div>
+
+    <div class="chip-row" id="corpFilterChips">
+      <button type="button" class="chip active" data-cf="all">전체 23곳</button>
+      <button type="button" class="chip" data-cf="t1">4인 전원 무기명 16곳</button>
+      <button type="button" class="chip" data-cf="t2">조건부 위임 7곳</button>
+    </div>
+
+    <div class="corp-grid" id="corpGrid"></div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px;">VIP · 연회원 · 선불권 특수매물 (8종)</h3>
+      <div class="club-grid" id="specialGrid"></div>
+      <p class="note-sm">* 무기명·법인 매물의 실제 잔여 구좌, 분양가 조건, 위임 규정은 상담 시 증서 기준으로 정확히 확인해 드립니다. (공개 자료 기준: 2026-12-17)</p>
+    </div>
+
+    <div class="consult-banner">
+      <div class="consult-banner-txt">
+        <strong>법인·무기명 비공개 매물 문의</strong>
+        예산과 이용 인원을 알려주시면 맞춤 구좌를 찾아 드려요.
+      </div>
+      <a class="consult-banner-btn" href="tel:01088855065">전화 상담</a>
+    </div>
+  </section>
+
+  <!-- 2. 비교함 -->
+  <section class="section" id="sec-compare">
+    <h2 class="sec-title">최대 3곳 나란히 비교</h2>
+    <p class="sec-desc">호가 갭과 예상 취득세(2.2%)까지 한눈에 비교해 보세요.</p>
+
+    <div class="panel" id="compareBox"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="clearCompareBtn">비교함 비우기</button>
+      <button type="button" class="btn-primary" id="toConsultFromCompareBtn">이 목록으로 문의 작성</button>
+    </div>
+  </section>
+
+  <!-- 3. 세금 계산기 -->
+  <section class="section" id="sec-tax">
+    <h2 class="sec-title">취득 · 양도세 간편 계산기</h2>
+    <p class="sec-desc">2026년 세법 기준(취득세·농특세 2.2%, 양도세 6~45%·장기보유특별공제 없음)을 반영했습니다.</p>
+
+    <div class="panel">
+      <div class="seg">
+        <button type="button" class="active" data-tax="acq">취득 비용 (살 때)</button>
+        <button type="button" data-tax="cap">양도소득세 (팔 때)</button>
+      </div>
+
+      <!-- 취득 비용 -->
+      <div id="tax-acq">
+        <div class="field">
+          <label for="acqPrice">매매 금액 (만 원)</label>
+          <input type="number" class="input" id="acqPrice" value="30000" inputmode="numeric">
+          <div class="field-hint">예: 3억 원 = 30000</div>
+        </div>
+        <div class="field">
+          <label for="acqType">거래 유형</label>
+          <select class="select" id="acqType">
+            <option value="person">개인 간 거래 (매매가 전액 과세표준)</option>
+            <option value="corp_incl">법인·세금계산서 (부가세 포함가 ÷ 1.1 과세표준)</option>
+          </select>
+        </div>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="acqTransferFee">명의개서료 (만 원)</label>
+            <input type="number" class="input" id="acqTransferFee" value="100" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="acqBrokerFee">예상 중개수수료 (만 원)</label>
+            <input type="number" class="input" id="acqBrokerFee" value="200" inputmode="numeric">
+          </div>
+        </div>
+        <div class="result-box" id="acqResult"></div>
+        <div class="consult-banner">
+          <div class="consult-banner-txt">
+            <strong>법인·개인 절세 구조 무료 점검</strong>
+            매매가 기준 정확한 부대비용을 바로 안내해 드려요.
+          </div>
+          <button type="button" class="consult-banner-btn" data-go-consult="1">상담 문의</button>
+        </div>
+        <p class="note-sm">* 취득세(2%) + 농어촌특별세(0.2%) = 2.2%. 취득일로부터 60일 이내 시·군·구 신고·납부. 명의개서료 공급가액은 취득세 과세표준에 합산될 수 있습니다.</p>
+      </div>
+
+      <!-- 양도소득세 -->
+      <div id="tax-cap" style="display:none;">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="capBuy">취득가액 (만 원)</label>
+            <input type="number" class="input" id="capBuy" value="25000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="capSell">양도가액 (만 원)</label>
+            <input type="number" class="input" id="capSell" value="30000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="capExp">필요경비 합계 (만 원 · 수수료 등)</label>
+          <input type="number" class="input" id="capExp" value="200" inputmode="numeric">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="capDeduct" checked>
+          당해 연도 기본공제 250만 원 적용 (부동산·회원권 합산 연 1회)
+        </label>
+        <div class="result-box" id="capResult"></div>
+        <div class="consult-banner">
+          <div class="consult-banner-txt">
+            <strong>취득가액 증빙이 없어도 상담 가능</strong>
+            환산취득가액·이월과세 여부까지 함께 체크해 드려요.
+          </div>
+          <button type="button" class="consult-banner-btn" data-go-consult="1">상담 문의</button>
+        </div>
+        <p class="note-sm">* 골프회원권은 장기보유특별공제가 없습니다. 신고 기한은 잔금일이 속한 달의 말일부터 2개월(홈택스 양도세 + 위택스 지방소득세 10% 별도 신고). 정확한 세액은 세무사 확인이 필요합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 서류 · FAQ -->
+  <section class="section" id="sec-guide">
+    <h2 class="sec-title">준비 서류 체크표 · 자주 묻는 질문</h2>
+    <p class="sec-desc">체크한 항목은 그대로 저장됩니다. 골프장별 추가 서류는 진행 전에 먼저 안내해 드립니다.</p>
+
+    <div class="panel">
+      <div class="chip-row" id="docTabs" style="margin-bottom:8px;">
+        <button type="button" class="chip active" data-doc="buy_p">개인 매수</button>
+        <button type="button" class="chip" data-doc="sell_p">개인 매도</button>
+        <button type="button" class="chip" data-doc="buy_c">법인 매수</button>
+        <button type="button" class="chip" data-doc="sell_c">법인 매도</button>
+      </div>
+      <div id="docList"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 6px; font-size:16px;">자주 묻는 질문</h3>
+      <details class="faq">
+        <summary>회원권 값 말고 추가로 드는 비용이 있나요?</summary>
+        <p>취득세·농어촌특별세 2.2%, 골프장에 내는 명의개서료, 중개수수료가 따로 듭니다. 연회비가 있는 곳은 계약 전에 꼭 함께 확인합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>개인 명의와 법인 명의, 어느 쪽이 유리한가요?</summary>
+        <p>본인·가족 위주면 개인, 임직원 이용과 접대가 많으면 법인을 우선 검토합니다. 법인은 지정회원 수와 변경 비용, 부가세 매입세액 공제 여부를 함께 봐야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>취득가액 기록이 없으면 양도세는 어떻게 계산하나요?</summary>
+        <p>실제 입증 자료 → 매매사례가액 → 감정가액 → 환산취득가액(국세청 기준시가 비율) 순으로 적용합니다. 오래된 회원권일수록 취득 당시 자료 확보가 중요합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>해외주식과 골프회원권 양도세는 합산되나요?</summary>
+        <p>아니요. 해외주식과 골프회원권은 구분 계산되어 손익통산이나 합산이 되지 않으며, 연 250만 원 기본공제도 각각 따로 적용됩니다. 단, 부동산과 골프회원권끼리는 합산됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>증여받은 회원권을 10년 안에 팔면 어떻게 되나요?</summary>
+        <p>배우자·직계존비속에게 증여받은 뒤 10년 내 양도하면 이월과세 대상이 되어 증여자의 당초 취득가액을 기준으로 양도세를 계산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>계약금 보내기 전에 꼭 확인할 네 가지는?</summary>
+        <p>① 현재 명의개서 가능 여부 ② 입회 자격 제한 여부 ③ 매도인의 실제 회원 여부 ④ 미납 연회비 유무입니다. 이 네 가지를 확인한 뒤 진행합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 5. 상담 · 문의 -->
+  <section class="section" id="sec-consult">
+    <h2 class="sec-title">5단계 진행 · 원클릭 문의 작성</h2>
+    <p class="sec-desc">조건을 고르시면 카톡·문자로 바로 보낼 수 있는 문의 문구가 만들어집니다.</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-title">사전 상담</div><p class="step-desc">이용 목적·예산·명의 조건 정리</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">후보 비교</div><p class="step-desc">실매물 호가·예약 구조 비교표 제공</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">계약 조율</div><p class="step-desc">가격 협상·권리 확인·자금 일정 안내</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-title">명의개서</div><p class="step-desc">입회 심사·취득세·양도세 절차 안내</p></div>
+      <div class="step"><div class="step-num">05</div><div class="step-title">사후 케어</div><p class="step-desc">보유 시세·교체 타이밍 정기 안내</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="qDeal">문의 유형</label>
+          <select class="select" id="qDeal">
+            <option value="매수 상담">매수 상담</option>
+            <option value="매도 상담">매도 상담</option>
+            <option value="교체 · 시세 문의">교체 · 시세 문의</option>
+            <option value="주간 시세 브리핑 신청">주간 시세 브리핑 신청</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qEntity">명의 구분</label>
+          <select class="select" id="qEntity">
+            <option value="개인">개인</option>
+            <option value="법인">법인</option>
+            <option value="미정 (비교 상담 희망)">미정 (비교 상담)</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="qName">성함 / 회사명</label>
+          <input type="text" class="input" id="qName" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="qBudget">희망 예산</label>
+          <input type="text" class="input" id="qBudget" placeholder="예: 3억 안팎">
+        </div>
+      </div>
+      <div class="field">
+        <label for="qMemo">추가 요청 사항</label>
+        <input type="text" class="input" id="qMemo" placeholder="주중/주말 비중, 선호 지역 등">
+      </div>
+
+      <div class="field">
+        <label for="qOutput">자동 생성된 문의 문구 (길게 눌러 복사하세요)</label>
+        <textarea class="textarea" id="qOutput" readonly style="-webkit-user-select:text; user-select:text;"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="copyBtn">문구 전체 선택</button>
+        <a class="btn-secondary" href="tel:01088855065">전화 연결</a>
+      </div>
+
+      <div class="contact-strip">
+        <strong>(주)강남회원권 · 김규하 팀장</strong><br>
+        직통 전화: <a href="tel:01088855065" style="color:var(--accent); font-weight:700; text-decoration:none;">010-8885-5065</a> · 평일/주말 상담 가능
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Compare Bar -->
+<div class="float-bar hidden" id="floatBar">
+  <div class="float-info">
+    비교함 <strong id="floatCount">0/3</strong>
+    <div class="float-names" id="floatNames"></div>
+  </div>
+  <button type="button" class="float-btn" id="floatGoBtn">비교하기</button>
+</div>
+
+<!-- Persistent Quick Consult Bar (shown when compare bar is hidden) -->
+<div class="quick-bar" id="quickBar">
+  <a class="qb-btn qb-call" href="tel:01088855065">📞 010-8885-5065</a>
+  <button type="button" class="qb-btn qb-ask" id="quickConsultBtn">무료 상담 · 시세 문의</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CLUBS = [{"id": "c1", "name": "가평베네스트", "region": "남양주·가평·포천", "kind": "개인", "ask": 140000, "bid": 130000, "date": "2026-12-30", "note": ""}, {"id": "c2", "name": "은화삼", "region": "용인", "kind": "개인", "ask": 18000, "bid": 16100, "date": "2026-12-30", "note": ""}, {"id": "c3", "name": "가야분담금", "region": "영남권", "kind": "개인", "ask": 16000, "bid": 14200, "date": "2026-12-30", "note": ""}, {"id": "c4", "name": "강남300(분1.5억)", "region": "광주·이천", "kind": "개인", "ask": 22000, "bid": 15000, "date": "2026-12-30", "note": ""}, {"id": "c5", "name": "이스트밸리", "region": "광주·이천", "kind": "개인", "ask": 290000, "bid": 255000, "date": "2026-12-30", "note": ""}, {"id": "c6", "name": "경주신라", "region": "영남권", "kind": "개인", "ask": 14000, "bid": 14000, "date": "2026-12-30", "note": ""}, {"id": "c7", "name": "골드", "region": "용인", "kind": "개인", "ask": 8650, "bid": 8450, "date": "2026-12-30", "note": ""}, {"id": "c8", "name": "이포", "region": "여주", "kind": "개인", "ask": 2650, "bid": 2520, "date": "2026-12-30", "note": ""}, {"id": "c9", "name": "대구", "region": "영남권", "kind": "개인", "ask": 14400, "bid": 13500, "date": "2026-12-30", "note": ""}, {"id": "c10", "name": "골드주주", "region": "용인", "kind": "개인", "ask": 31100, "bid": 30600, "date": "2026-12-30", "note": ""}, {"id": "c11", "name": "인천국제", "region": "인천·김포", "kind": "개인", "ask": 10000, "bid": 9800, "date": "2026-12-30", "note": ""}, {"id": "c12", "name": "동래베네스트", "region": "영남권", "kind": "개인", "ask": 16400, "bid": 16000, "date": "2026-12-30", "note": ""}, {"id": "c13", "name": "기흥", "region": "용인", "kind": "개인", "ask": 29700, "bid": 29100, "date": "2026-12-30", "note": ""}, {"id": "c14", "name": "자유", "region": "파주·고양", "kind": "개인", "ask": 24500, "bid": 23700, "date": "2026-12-30", "note": ""}, {"id": "c15", "name": "동부산(분1.4억)", "region": "영남권", "kind": "개인", "ask": null, "bid": 24500, "date": "2026-12-30", "note": ""}, {"id": "c16", "name": "김포", "region": "인천·김포", "kind": "개인", "ask": 13000, "bid": 12500, "date": "2026-12-30", "note": ""}, {"id": "c17", "name": "제일", "region": "용인", "kind": "개인", "ask": 26000, "bid": 25600, "date": "2026-12-30", "note": ""}, {"id": "c18", "name": "베이사이드로얄", "region": "영남권", "kind": "개인", "ask": 59000, "bid": 57500, "date": "2026-12-30", "note": ""}, {"id": "c19", "name": "김포(여자)", "region": "인천·김포", "kind": "개인", "ask": 15750, "bid": 15100, "date": "2026-12-30", "note": ""}, {"id": "c20", "name": "아난틴중앙-가족분담", "region": "안성", "kind": "개인", "ask": 3500, "bid": 3430, "date": "2026-12-30", "note": ""}, {"id": "c21", "name": "보라(분2.9억)", "region": "영남권", "kind": "개인", "ask": 65000, "bid": 59000, "date": "2026-12-30", "note": ""}, {"id": "c22", "name": "남부", "region": "용인", "kind": "개인", "ask": 290000, "bid": 268000, "date": "2026-12-30", "note": ""}, {"id": "c23", "name": "에이치원(20년이후)", "region": "광주·이천", "kind": "개인", "ask": 2800, "bid": 2600, "date": "2026-12-30", "note": ""}, {"id": "c24", "name": "부산", "region": "영남권", "kind": "개인", "ask": 28500, "bid": 25000, "date": "2026-12-30", "note": ""}, {"id": "c25", "name": "남서울", "region": "서울·하남", "kind": "개인", "ask": 30500, "bid": 29700, "date": "2026-12-30", "note": ""}, {"id": "c26", "name": "천룡(분1.5억)", "region": "충청", "kind": "개인", "ask": 25000, "bid": 22700, "date": "2026-12-30", "note": ""}, {"id": "c27", "name": "선산", "region": "영남권", "kind": "개인", "ask": 10800, "bid": 10000, "date": "2026-12-30", "note": ""}, {"id": "c28", "name": "남서울(여자)", "region": "서울·하남", "kind": "개인", "ask": 60200, "bid": 56000, "date": "2026-12-30", "note": ""}, {"id": "c29", "name": "캐슬랙스분담개인", "region": "서울·하남", "kind": "개인", "ask": 10100, "bid": 9900, "date": "2026-12-30", "note": ""}, {"id": "c30", "name": "아시아드", "region": "영남권", "kind": "개인", "ask": 48000, "bid": 39000, "date": "2026-12-30", "note": ""}, {"id": "c31", "name": "남촌", "region": "광주·이천", "kind": "개인", "ask": 310000, "bid": 263000, "date": "2026-12-30", "note": ""}, {"id": "c32", "name": "캐슬랙스분담부부", "region": "서울·하남", "kind": "개인", "ask": 12650, "bid": 12400, "date": "2026-12-30", "note": ""}, {"id": "c33", "name": "에이원(분1.6억)", "region": "영남권", "kind": "개인", "ask": null, "bid": 38500, "date": "2026-12-30", "note": ""}, {"id": "c34", "name": "뉴서울", "region": "광주·이천", "kind": "개인", "ask": 40600, "bid": 40100, "date": "2026-12-30", "note": ""}, {"id": "c35", "name": "코리아", "region": "파주·고양", "kind": "개인", "ask": 17700, "bid": 16500, "date": "2026-12-30", "note": ""}, {"id": "c36", "name": "용원", "region": "영남권", "kind": "개인", "ask": 7100, "bid": 6700, "date": "2026-12-30", "note": ""}, {"id": "c37", "name": "뉴스프링빌(분1.2억)", "region": "광주·이천", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c38", "name": "코리아주주", "region": "파주·고양", "kind": "개인", "ask": 37000, "bid": 34000, "date": "2026-12-30", "note": ""}, {"id": "c39", "name": "울산", "region": "영남권", "kind": "개인", "ask": 19300, "bid": 17200, "date": "2026-12-30", "note": ""}, {"id": "c40", "name": "뉴코리아", "region": "파주·고양", "kind": "개인", "ask": 21700, "bid": 21200, "date": "2026-12-30", "note": ""}, {"id": "c41", "name": "크리스탈밸리(분2억)", "region": "여주", "kind": "개인", "ask": 21300, "bid": 20000, "date": "2026-12-30", "note": ""}, {"id": "c42", "name": "정산", "region": "영남권", "kind": "개인", "ask": 68000, "bid": 58000, "date": "2026-12-30", "note": ""}, {"id": "c43", "name": "뉴코리아(여자)", "region": "파주·고양", "kind": "개인", "ask": null, "bid": 50000, "date": "2026-12-30", "note": ""}, {"id": "c44", "name": "태광", "region": "용인", "kind": "개인", "ask": 16100, "bid": 15600, "date": "2026-12-30", "note": ""}, {"id": "c45", "name": "창원", "region": "영남권", "kind": "개인", "ask": 21600, "bid": 20700, "date": "2026-12-30", "note": ""}, {"id": "c46", "name": "더시에나서울(구.중부)", "region": "광주·이천", "kind": "개인", "ask": 12200, "bid": 11500, "date": "2026-12-30", "note": ""}, {"id": "c47", "name": "태광(여자)", "region": "용인", "kind": "개인", "ask": 25500, "bid": 22000, "date": "2026-12-30", "note": ""}, {"id": "c48", "name": "파미힐스", "region": "영남권", "kind": "개인", "ask": 19500, "bid": 19400, "date": "2026-12-30", "note": ""}, {"id": "c49", "name": "라데나(춘천)", "region": "강원", "kind": "개인", "ask": 10100, "bid": 9820, "date": "2026-12-30", "note": ""}, {"id": "c50", "name": "파인크리크(2600주)", "region": "여주", "kind": "개인", "ask": 30700, "bid": 28000, "date": "2026-12-30", "note": ""}, {"id": "c51", "name": "팔공", "region": "영남권", "kind": "개인", "ask": 6600, "bid": 5600, "date": "2026-12-30", "note": ""}, {"id": "c52", "name": "레이크사이드", "region": "용인", "kind": "개인", "ask": 105000, "bid": 100000, "date": "2026-12-30", "note": ""}, {"id": "c53", "name": "팔팔", "region": "용인", "kind": "개인", "ask": 41000, "bid": 40100, "date": "2026-12-30", "note": ""}, {"id": "c54", "name": "해운대(분9천)", "region": "영남권", "kind": "개인", "ask": 13100, "bid": 11800, "date": "2026-12-30", "note": ""}, {"id": "c55", "name": "레이크우드", "region": "남양주·가평·포천", "kind": "개인", "ask": 10100, "bid": 9870, "date": "2026-12-30", "note": ""}, {"id": "c56", "name": "포천아도니스(분2.5억)", "region": "남양주·가평·포천", "kind": "개인", "ask": 27000, "bid": 25000, "date": "2026-12-30", "note": ""}, {"id": "c57", "name": "레이크우드분담금", "region": "남양주·가평·포천", "kind": "개인", "ask": 21800, "bid": 21000, "date": "2026-12-30", "note": ""}, {"id": "c58", "name": "플라자", "region": "광주·이천", "kind": "개인", "ask": 6050, "bid": 5900, "date": "2026-12-30", "note": ""}, {"id": "c59", "name": "광주", "region": "호남권/제주권", "kind": "개인", "ask": 4300, "bid": 4150, "date": "2026-12-30", "note": ""}, {"id": "c60", "name": "렉스필드", "region": "광주·이천", "kind": "개인", "ask": 118000, "bid": 109000, "date": "2026-12-30", "note": ""}, {"id": "c61", "name": "프리스틴밸리(분1.7억)", "region": "남양주·가평·포천", "kind": "개인", "ask": 24200, "bid": 22400, "date": "2026-12-30", "note": ""}, {"id": "c62", "name": "포라이즌(구.승주)", "region": "호남권/제주권", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c63", "name": "리베라", "region": "용인", "kind": "개인", "ask": 4200, "bid": 4120, "date": "2026-12-30", "note": ""}, {"id": "c64", "name": "한성", "region": "용인", "kind": "개인", "ask": 8600, "bid": 8500, "date": "2026-12-30", "note": ""}, {"id": "c65", "name": "블랙스톤 제주(분1.5억)", "region": "호남권/제주권", "kind": "개인", "ask": 18100, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c66", "name": "발리오스(일반)", "region": "화성", "kind": "개인", "ask": 14300, "bid": 14000, "date": "2026-12-30", "note": ""}, {"id": "c67", "name": "한양", "region": "파주·고양", "kind": "개인", "ask": 32100, "bid": 32000, "date": "2026-12-30", "note": ""}, {"id": "c68", "name": "사이프러스(분1.5억)", "region": "호남권/제주권", "kind": "개인", "ask": 14700, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c69", "name": "발리오스VIP(3억무기)", "region": "화성", "kind": "무기명", "ask": 88000, "bid": 85000, "date": "2026-12-30", "note": ""}, {"id": "c70", "name": "한양(여자)", "region": "파주·고양", "kind": "개인", "ask": 44500, "bid": 40500, "date": "2026-12-30", "note": ""}, {"id": "c71", "name": "엘리시안제주", "region": "호남권/제주권", "kind": "개인", "ask": 31300, "bid": 26000, "date": "2026-12-30", "note": ""}, {"id": "c72", "name": "블루헤런", "region": "여주", "kind": "개인", "ask": 18900, "bid": 18400, "date": "2026-12-30", "note": ""}, {"id": "c73", "name": "한원", "region": "용인", "kind": "개인", "ask": 4480, "bid": 4350, "date": "2026-12-30", "note": ""}, {"id": "c74", "name": "오라", "region": "호남권/제주권", "kind": "개인", "ask": 12000, "bid": 11600, "date": "2026-12-30", "note": ""}, {"id": "c75", "name": "블루원용인", "region": "용인", "kind": "개인", "ask": 22500, "bid": 19300, "date": "2026-12-30", "note": ""}, {"id": "c76", "name": "화산", "region": "용인", "kind": "개인", "ask": 128000, "bid": 125000, "date": "2026-12-30", "note": ""}, {"id": "c77", "name": "스카이힐", "region": "호남권/제주권", "kind": "개인", "ask": 28300, "bid": 25000, "date": "2026-12-30", "note": ""}, {"id": "c78", "name": "BA비스타(분3억)", "region": "광주·이천", "kind": "개인", "ask": 32500, "bid": 30500, "date": "2026-12-30", "note": ""}, {"id": "c79", "name": "캐슬렉스 제주(분39텔)", "region": "호남권/제주권", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c80", "name": "비전힐스", "region": "남양주·가평·포천", "kind": "개인", "ask": 235000, "bid": 216000, "date": "2026-12-30", "note": ""}, {"id": "c81", "name": "골드(가족)", "region": "용인", "kind": "개인", "ask": 7500, "bid": 6000, "date": "2026-12-30", "note": ""}, {"id": "c82", "name": "크라운", "region": "호남권/제주권", "kind": "개인", "ask": 6200, "bid": 5650, "date": "2026-12-30", "note": ""}, {"id": "c83", "name": "서서울(20년이후)", "region": "파주·고양", "kind": "개인", "ask": 7500, "bid": 6700, "date": "2026-12-30", "note": ""}, {"id": "c84", "name": "뉴스프링빌개인(분3000)", "region": "광주·이천", "kind": "개인", "ask": 4200, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c85", "name": "핀크스", "region": "호남권/제주권", "kind": "개인", "ask": 39000, "bid": 36000, "date": "2026-12-30", "note": ""}, {"id": "c86", "name": "서울", "region": "서울·하남", "kind": "개인", "ask": 59500, "bid": 59000, "date": "2026-12-30", "note": ""}, {"id": "c87", "name": "뉴스프링빌가족(분7000)", "region": "광주·이천", "kind": "개인", "ask": 8400, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c88", "name": "해비치(제주)", "region": "호남권/제주권", "kind": "개인", "ask": 90800, "bid": 86000, "date": "2026-12-30", "note": ""}, {"id": "c89", "name": "서울(여자)", "region": "서울·하남", "kind": "개인", "ask": 71000, "bid": 68500, "date": "2026-12-30", "note": ""}, {"id": "c90", "name": "더시에나서울(구.중부) (별도형)", "region": "광주·이천", "kind": "개인", "ask": 9300, "bid": 7200, "date": "2026-12-30", "note": "세부형(주중·가족 등 별도 확인)"}, {"id": "c91", "name": "서원밸리(분13)", "region": "안성", "kind": "개인", "ask": null, "bid": 46500, "date": "2026-12-30", "note": ""}, {"id": "c92", "name": "청평마이다스", "region": "남양주·가평·포천", "kind": "개인", "ask": 23000, "bid": 19700, "date": "2026-12-30", "note": ""}, {"id": "c93", "name": "렉스필드주중", "region": "광주·이천", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c94", "name": "솔모로(구.한일)", "region": "충청", "kind": "개인", "ask": 8250, "bid": 8030, "date": "2026-12-30", "note": ""}, {"id": "c95", "name": "아시아나개인", "region": "용인", "kind": "개인", "ask": 17000, "bid": 16500, "date": "2026-12-30", "note": ""}, {"id": "c96", "name": "서원밸리주중", "region": "안성", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c97", "name": "송추", "region": "파주·고양", "kind": "개인", "ask": 79500, "bid": 74000, "date": "2026-12-30", "note": ""}, {"id": "c98", "name": "아시아나가족", "region": "용인", "kind": "개인", "ask": 24200, "bid": 23300, "date": "2026-12-30", "note": ""}, {"id": "c99", "name": "안양연회원", "region": "안양", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c100", "name": "수원주권", "region": "용인", "kind": "개인", "ask": 37900, "bid": 36500, "date": "2026-12-30", "note": ""}, {"id": "c101", "name": "은화삼 (별도형)", "region": "용인", "kind": "개인", "ask": 6800, "bid": 6480, "date": "2026-12-30", "note": "세부형(주중·가족 등 별도 확인)"}, {"id": "c102", "name": "웰링턴연회원", "region": "여주", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c103", "name": "스카이밸리(분2500)", "region": "여주", "kind": "개인", "ask": 3500, "bid": 3500, "date": "2026-12-30", "note": ""}, {"id": "c104", "name": "지산(하나로)", "region": "용인", "kind": "개인", "ask": 26000, "bid": 24200, "date": "2026-12-30", "note": ""}, {"id": "c105", "name": "송추연회원", "region": "파주·고양", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c106", "name": "신원", "region": "용인", "kind": "개인", "ask": 108000, "bid": 105000, "date": "2026-12-30", "note": ""}, {"id": "c107", "name": "지산(하나로-여자)", "region": "용인", "kind": "개인", "ask": 23600, "bid": 23500, "date": "2026-12-30", "note": ""}, {"id": "c108", "name": "잭니클라우스(1~4차)", "region": "인천·김포", "kind": "개인", "ask": 330000, "bid": 315000, "date": "2026-12-30", "note": ""}, {"id": "c109", "name": "아시아나", "region": "용인", "kind": "개인", "ask": 88500, "bid": 86000, "date": "2026-12-30", "note": ""}, {"id": "c110", "name": "천룡", "region": "충청", "kind": "개인", "ask": 5130, "bid": 4970, "date": "2026-12-30", "note": ""}, {"id": "c111", "name": "나인브릿지제주", "region": "호남권/제주권", "kind": "개인", "ask": 104000, "bid": 97000, "date": "2026-12-30", "note": ""}, {"id": "c112", "name": "안성베네스트(분13)", "region": "안성", "kind": "개인", "ask": 20700, "bid": 16000, "date": "2026-12-30", "note": ""}, {"id": "c113", "name": "코리아 (별도형)", "region": "파주·고양", "kind": "개인", "ask": 8000, "bid": 7500, "date": "2026-12-30", "note": "세부형(주중·가족 등 별도 확인)"}, {"id": "c114", "name": "나인브릿지해슬리", "region": "여주", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c115", "name": "용평(1,2차)", "region": "강원", "kind": "개인", "ask": 18000, "bid": 15900, "date": "2026-12-30", "note": ""}, {"id": "c116", "name": "포천아도니스", "region": "남양주·가평·포천", "kind": "개인", "ask": 4680, "bid": 4000, "date": "2026-12-30", "note": ""}, {"id": "c117", "name": "웰링턴", "region": "여주", "kind": "개인", "ask": 380000, "bid": 350000, "date": "2026-12-30", "note": ""}, {"id": "c118", "name": "우정힐스", "region": "충청", "kind": "개인", "ask": 51500, "bid": 49500, "date": "2026-12-30", "note": ""}, {"id": "c119", "name": "한림광릉(분3천)", "region": "남양주·가평·포천", "kind": "개인", "ask": 1470, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c120", "name": "트리니티", "region": "여주", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c121", "name": "발리오스VIP(6억무기)", "region": "화성", "kind": "무기명", "ask": 300000, "bid": 180000, "date": "2026-12-30", "note": ""}, {"id": "c122", "name": "블랙스톤 이천(10.6억)", "region": "광주·이천", "kind": "개인", "ask": 107000, "bid": 95000, "date": "2026-12-30", "note": ""}, {"id": "c123", "name": "엘리시안 강촌", "region": "강원", "kind": "개인", "ask": 9700, "bid": 8650, "date": "2026-12-30", "note": ""}, {"id": "c124", "name": "엘리시안 강촌 VIP", "region": "강원", "kind": "개인", "ask": 150000, "bid": 125000, "date": "2026-12-30", "note": ""}, {"id": "c125", "name": "이스트밸리 주중", "region": "광주·이천", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c126", "name": "비전힐스 연회원", "region": "남양주·가평·포천", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}, {"id": "c127", "name": "일동레이크 선불권", "region": "남양주·가평·포천", "kind": "개인", "ask": null, "bid": null, "date": "2026-12-30", "note": ""}];
+
+const DOCS = {
+  buy_p: [
+    ["신분증 사본", "주민등록증 또는 운전면허증"],
+    ["주민등록등본 (1통)", "최근 3개월 내 발급, 주민번호 뒷자리 포함"],
+    ["증명사진 (2~3매)", "골프장 입회 카드 및 심사 제출용"],
+    ["인감도장 또는 서명", "계약서·입회 신청서 작성용"],
+    ["가족관계증명서 (가족회원 포함 시)", "지정 가족 등록 시 필요"]
+  ],
+  sell_p: [
+    ["회원증 원본", "분실 시 골프장 분실신고·재발급 절차 선행"],
+    ["인감증명서 (1~2통)", "매도용 또는 일반용(골프장 기준 확인)"],
+    ["인감도장", "양도양수 신청서 날인용"],
+    ["신분증 사본 · 통장 사본", "대금 정산 및 본인 확인용"],
+    ["당초 취득 계약서·영수증", "양도소득세 신고 시 취득가액 입증용"]
+  ],
+  buy_c: [
+    ["사업자등록증 사본", "법인 확인 및 세금계산서 발행용"],
+    ["법인등기부등본 (1통)", "최근 3개월 내 발급 (말소사항 포함)"],
+    ["법인인감증명서 (1~2통)", "입회 심사 및 계약 제출용"],
+    ["법인인감도장", "입회 신청서 및 계약서 날인용"],
+    ["지정회원 재직증명서·사진·등본", "이용 임직원 등록 서류"]
+  ],
+  sell_c: [
+    ["회원증 원본", "반환·명의개서 접수 시 필수"],
+    ["법인등기부등본 · 사업자등록증", "매도 법인 적격 확인용"],
+    ["법인인감증명서 · 법인인감도장", "양도 신청서 날인용"],
+    ["법인 통장 사본", "매매대금 수령 계좌"],
+    ["세금계산서 발행 준비", "부가세 과세 대상 여부 세무사 사전 확인"]
+  ]
+};
+
+// State (persisted selectively in localStorage key-by-key)
+const state = {
+  tab: "find",
+  region: "전체",
+  docTab: "buy_p",
+  taxTab: "acq",
+  showPrice: localStorage.getItem("gh_show_price") !== "0",
+  selected: (() => {
+    try { return JSON.parse(localStorage.getItem("gh_compare") || "[]").slice(0, 3); }
+    catch { return []; }
+  })()
+};
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function fmtMan(v) {
+  if (v == null || isNaN(v)) return "-";
+  if (v >= 10000) {
+    const eok = Math.floor(v / 10000);
+    const rem = v % 10000;
+    return rem === 0 ? `${eok}억` : `${eok}억 ${rem.toLocaleString()}`;
+  }
+  return `${v.toLocaleString()}만`;
+}
+
+function fmtWonFromMan(v) {
+  const won = Math.round(v * 10000);
+  return won.toLocaleString() + "원";
+}
+
+// Tabs
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === `sec-${tab}`));
+  if (tab === "compare") renderCompare();
+  if (tab === "consult") updateInquiryText();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => { switchTab(b.dataset.tab); syncCompareBadges(); }));
+document.getElementById("heroConsultBtn").addEventListener("click", () => { switchTab("consult"); syncCompareBadges(); });
+document.getElementById("quickConsultBtn").addEventListener("click", () => { switchTab("consult"); syncCompareBadges(); });
+document.querySelectorAll("[data-go-consult]").forEach(b => b.addEventListener("click", () => { switchTab("consult"); syncCompareBadges(); }));
+
+// Price mode toggle
+function syncPriceModeBtn() {
+  const btn = document.getElementById("priceModeBtn");
+  btn.textContent = state.showPrice ? "호가 공개 중" : "상담 안내형";
+}
+document.getElementById("priceModeBtn").addEventListener("click", () => {
+  state.showPrice = !state.showPrice;
+  localStorage.setItem("gh_show_price", state.showPrice ? "1" : "0");
+  syncPriceModeBtn();
+  renderClubs();
+  renderCorp();
+  renderCompare();
+  showToast(state.showPrice ? "호가를 표시합니다." : "호가를 숨깁니다 (고객 공유용).");
+});
+
+// Region chips
+const regions = ["전체", ...Array.from(new Set(CLUBS.map(c => c.region)))];
+const regionChipsEl = document.getElementById("regionChips");
+regions.forEach(r => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (r === "전체" ? " active" : "");
+  b.textContent = r;
+  b.addEventListener("click", () => {
+    state.region = r;
+    regionChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent === r));
+    renderClubs();
+  });
+  regionChipsEl.appendChild(b);
+});
+
+function toggleSelect(id) {
+  const idx = state.selected.indexOf(id);
+  if (idx >= 0) {
+    state.selected.splice(idx, 1);
+  } else {
+    if (state.selected.length >= 3) {
+      showToast("비교함은 최대 3곳까지 담을 수 있어요.");
+      return;
+    }
+    state.selected.push(id);
+  }
+  localStorage.setItem("gh_compare", JSON.stringify(state.selected));
+  syncCompareBadges();
+  renderClubs();
+  if (state.tab === "compare") renderCompare();
+}
+
+function syncCompareBadges() {
+  const n = state.selected.length;
+  document.getElementById("compCount").textContent = n;
+  document.getElementById("floatCount").textContent = `${n}/3`;
+  const names = state.selected.map(id => CLUBS.find(c => c.id === id)?.name).filter(Boolean);
+  document.getElementById("floatNames").textContent = names.join(" · ");
+  const showCompareBar = n > 0 && state.tab !== "compare" && state.tab !== "consult";
+  document.getElementById("floatBar").classList.toggle("hidden", !showCompareBar);
+  const showQuickBar = !showCompareBar && state.tab !== "consult";
+  document.getElementById("quickBar").classList.toggle("hidden", !showQuickBar);
+}
+
+const ALIASES = {
+  "팔팔": "88 88cc 팔팔cc",
+  "캐슬랙스": "캐슬렉스 castle lex",
+  "캐슬렉스": "캐슬랙스",
+  "더시에나서울": "중부 더시에나",
+  "솔모로": "한일",
+  "포라이즌": "승주",
+  "강남300": "강남삼백",
+  "레이크사이드": "레이크",
+  "프리스틴밸리": "프리스틴",
+  "블랙스톤": "blackstone",
+  "이스트밸리": "eastvalley",
+  "뉴서울": "newseoul"
+};
+
+function getFilteredClubs() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const budget = document.getElementById("budgetSelect").value;
+  const sort = document.getElementById("sortSelect").value;
+  const onlyPriced = document.getElementById("onlyPriced").checked;
+
+  let list = CLUBS.filter(c => {
+    if (state.region !== "전체" && c.region !== state.region) return false;
+    if (q) {
+      let haystack = (c.name + " " + c.region).toLowerCase();
+      for (const [k, v] of Object.entries(ALIASES)) {
+        if (c.name.includes(k)) haystack += " " + v;
+      }
+      if (!haystack.includes(q)) return false;
+    }
+    const ref = c.ask ?? c.bid;
+    if (onlyPriced && ref == null) return false;
+    if (budget === "u1" && !(ref != null && ref < 10000)) return false;
+    if (budget === "1to3" && !(ref != null && ref >= 10000 && ref < 30000)) return false;
+    if (budget === "3to10" && !(ref != null && ref >= 30000 && ref < 100000)) return false;
+    if (budget === "o10" && !(ref != null && ref >= 100000)) return false;
+    return true;
+  });
+
+  if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  if (sort === "ask_asc") list.sort((a, b) => (a.ask ?? a.bid ?? 1e12) - (b.ask ?? b.bid ?? 1e12));
+  if (sort === "ask_desc") list.sort((a, b) => (b.ask ?? b.bid ?? -1) - (a.ask ?? a.bid ?? -1));
+  return list;
+}
+
+function renderClubs() {
+  const list = getFilteredClubs();
+  document.getElementById("resultCount").textContent = `검색 결과 ${list.length}종`;
+  const grid = document.getElementById("clubGrid");
+  grid.innerHTML = "";
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">조건에 맞는 종목이 없습니다. 검색어나 필터를 넓혀 보세요.</div>`;
+    return;
+  }
+  list.forEach(c => {
+    const picked = state.selected.includes(c.id);
+    const gap = (c.ask != null && c.bid != null) ? (c.ask - c.bid) : null;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "club-card" + (picked ? " selected" : "");
+    btn.innerHTML = `
+      <div class="club-head">
+        <div>
+          <div class="club-name">${c.name}</div>
+          <div class="club-meta">${c.region} · ${c.kind}${c.note ? " · " + c.note : ""}</div>
+        </div>
+        <span class="pick-pill">${picked ? "담김 ✓" : "비교 담기"}</span>
+      </div>
+      ${state.showPrice ? `
+        <div class="price-row">
+          <div class="p-item"><div class="p-lbl">매도호가</div><div class="p-val">${fmtMan(c.ask)}</div></div>
+          <div class="p-item"><div class="p-lbl">매수호가</div><div class="p-val">${fmtMan(c.bid)}</div></div>
+          <div class="p-item"><div class="p-lbl">호가 갭</div><div class="p-val">${gap != null ? fmtMan(gap) : "-"}</div></div>
+        </div>
+      ` : `<div class="p-hidden">시세·실매물 호가는 1:1 상담으로 개별 안내드립니다.</div>`}
+    `;
+    btn.addEventListener("click", () => toggleSelect(c.id));
+    grid.appendChild(btn);
+  });
+}
+
+["searchInput", "budgetSelect", "sortSelect", "onlyPriced"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderClubs);
+  document.getElementById(id).addEventListener("change", renderClubs);
+});
+
+// Compare view
+function renderCompare() {
+  const box = document.getElementById("compareBox");
+  const items = state.selected.map(id => CLUBS.find(c => c.id === id)).filter(Boolean);
+  if (items.length === 0) {
+    box.innerHTML = `<div class="empty-box">아직 담은 종목이 없습니다.<br><strong>종목 찾기</strong>에서 최대 3곳을 탭해 비교해 보세요.</div>`;
+    return;
+  }
+  const rows = [
+    ["권역", items.map(c => c.region)],
+    ["명의 구분", items.map(c => c.kind)],
+    ["매도호가", items.map(c => state.showPrice ? fmtMan(c.ask) : "상담 안내")],
+    ["매수호가", items.map(c => state.showPrice ? fmtMan(c.bid) : "상담 안내")],
+    ["호가 갭", items.map(c => (state.showPrice && c.ask != null && c.bid != null) ? fmtMan(c.ask - c.bid) : "-")],
+    ["예상 취득세 (2.2%)", items.map(c => (state.showPrice && c.ask != null) ? fmtMan(Math.round(c.ask * 0.022)) : "-")],
+    ["비교 제거", items.map(c => `<button type="button" class="pick-pill" data-rm="${c.id}">제거</button>`)]
+  ];
+  box.innerHTML = `
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>항목</th>${items.map(c => `<th>${c.name}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${rows.map(([label, vals]) => `<tr><td>${label}</td>${vals.map(v => `<td class="num">${v}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  box.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => toggleSelect(b.dataset.rm)));
+}
+
+document.getElementById("floatGoBtn").addEventListener("click", () => switchTab("compare"));
+document.getElementById("clearCompareBtn").addEventListener("click", () => {
+  state.selected = [];
+  localStorage.setItem("gh_compare", "[]");
+  syncCompareBadges();
+  renderClubs();
+  renderCompare();
+});
+document.getElementById("toConsultFromCompareBtn").addEventListener("click", () => switchTab("consult"));
+
+// Tax calculator
+document.querySelectorAll("[data-tax]").forEach(b => {
+  b.addEventListener("click", () => {
+    state.taxTab = b.dataset.tax;
+    document.querySelectorAll("[data-tax]").forEach(x => x.classList.toggle("active", x.dataset.tax === state.taxTab));
+    document.getElementById("tax-acq").style.display = state.taxTab === "acq" ? "block" : "none";
+    document.getElementById("tax-cap").style.display = state.taxTab === "cap" ? "block" : "none";
+  });
+});
+
+function calcAcq() {
+  const price = Math.max(0, Number(document.getElementById("acqPrice").value) || 0);
+  const type = document.getElementById("acqType").value;
+  const transfer = Math.max(0, Number(document.getElementById("acqTransferFee").value) || 0);
+  const broker = Math.max(0, Number(document.getElementById("acqBrokerFee").value) || 0);
+
+  const base = type === "corp_incl" ? (price / 1.1) : price;
+  const acqTax = base * 0.02;
+  const agroTax = base * 0.002;
+  const totalExtra = acqTax + agroTax + transfer + broker;
+  const total = price + totalExtra;
+
+  document.getElementById("acqResult").innerHTML = `
+    <div class="res-main-lbl">예상 총 소요 자금 (부대비용 포함)</div>
+    <div class="res-main-val">${fmtWonFromMan(total)}</div>
+    <div class="res-line"><span>취득세 과세표준</span><span>${fmtWonFromMan(base)}</span></div>
+    <div class="res-line"><span>취득세 (2%) + 농특세 (0.2%)</span><span>${fmtWonFromMan(acqTax + agroTax)}</span></div>
+    <div class="res-line"><span>명의개서료 · 중개수수료</span><span>${fmtWonFromMan(transfer + broker)}</span></div>
+    <div class="res-line"><span>부대비용 합계</span><span>${fmtWonFromMan(totalExtra)}</span></div>
+  `;
+}
+
+function progTax(baseWon) {
+  if (baseWon <= 0) return 0;
+  if (baseWon <= 14000000) return baseWon * 0.06;
+  if (baseWon <= 50000000) return baseWon * 0.15 - 1260000;
+  if (baseWon <= 88000000) return baseWon * 0.24 - 5760000;
+  if (baseWon <= 150000000) return baseWon * 0.35 - 15440000;
+  if (baseWon <= 300000000) return baseWon * 0.38 - 19940000;
+  if (baseWon <= 500000000) return baseWon * 0.40 - 25940000;
+  if (baseWon <= 1000000000) return baseWon * 0.42 - 35940000;
+  return baseWon * 0.45 - 65940000;
+}
+
+function calcCap() {
+  const buy = Math.max(0, Number(document.getElementById("capBuy").value) || 0);
+  const sell = Math.max(0, Number(document.getElementById("capSell").value) || 0);
+  const exp = Math.max(0, Number(document.getElementById("capExp").value) || 0);
+  const deduct = document.getElementById("capDeduct").checked ? 2500000 : 0;
+
+  const gainWon = (sell - buy - exp) * 10000;
+  const taxBase = Math.max(0, gainWon - deduct);
+  const natTax = Math.max(0, Math.round(progTax(taxBase)));
+  const locTax = Math.round(natTax * 0.1);
+  const totalTax = natTax + locTax;
+
+  document.getElementById("capResult").innerHTML = `
+    <div class="res-main-lbl">예상 총 세액 (지방소득세 포함)</div>
+    <div class="res-main-val">${totalTax.toLocaleString()}원</div>
+    <div class="res-line"><span>양도차익 (경비 차감 후)</span><span>${Math.round(gainWon).toLocaleString()}원</span></div>
+    <div class="res-line"><span>과세표준 (기본공제 반영)</span><span>${Math.round(taxBase).toLocaleString()}원</span></div>
+    <div class="res-line"><span>양도소득세 (국세)</span><span>${natTax.toLocaleString()}원</span></div>
+    <div class="res-line"><span>지방소득세 (10%)</span><span>${locTax.toLocaleString()}원</span></div>
+  `;
+}
+
+["acqPrice", "acqType", "acqTransferFee", "acqBrokerFee"].forEach(id => {
+  document.getElementById(id).addEventListener("input", calcAcq);
+  document.getElementById(id).addEventListener("change", calcAcq);
+});
+["capBuy", "capSell", "capExp", "capDeduct"].forEach(id => {
+  document.getElementById(id).addEventListener("input", calcCap);
+  document.getElementById(id).addEventListener("change", calcCap);
+});
+
+// Checklist
+document.querySelectorAll("#docTabs .chip").forEach(b => {
+  b.addEventListener("click", () => {
+    state.docTab = b.dataset.doc;
+    document.querySelectorAll("#docTabs .chip").forEach(x => x.classList.toggle("active", x.dataset.doc === state.docTab));
+    renderDocs();
+  });
+});
+
+function renderDocs() {
+  const el = document.getElementById("docList");
+  const rows = DOCS[state.docTab] || [];
+  el.innerHTML = "";
+  rows.forEach(([title, sub], i) => {
+    const key = `gh_doc_${state.docTab}_${i}`;
+    const done = localStorage.getItem(key) === "1";
+    const label = document.createElement("label");
+    label.className = "doc-item" + (done ? " done" : "");
+    label.innerHTML = `
+      <input type="checkbox" ${done ? "checked" : ""}>
+      <div>
+        <div class="doc-text">${title}</div>
+        <div class="doc-sub">${sub}</div>
+      </div>
+    `;
+    const cb = label.querySelector("input");
+    cb.addEventListener("change", () => {
+      localStorage.setItem(key, cb.checked ? "1" : "0");
+      label.classList.toggle("done", cb.checked);
+    });
+    el.appendChild(label);
+  });
+}
+
+// Inquiry builder
+function updateInquiryText() {
+  const deal = document.getElementById("qDeal").value;
+  const entity = document.getElementById("qEntity").value;
+  const name = document.getElementById("qName").value.trim() || "(미입력)";
+  const budget = document.getElementById("qBudget").value.trim() || "상담 후 결정";
+  const memo = document.getElementById("qMemo").value.trim();
+  const clubs = state.selected.map(id => CLUBS.find(c => c.id === id)?.name).filter(Boolean);
+
+  const lines = [
+    `[강남회원권 상담 문의]`,
+    `• 유형: ${deal} (${entity})`,
+    `• 성함/회사: ${name}`,
+    `• 희망 예산: ${budget}`
+  ];
+  if (clubs.length) lines.push(`• 관심 종목: ${clubs.join(", ")}`);
+  if (memo) lines.push(`• 메모: ${memo}`);
+  lines.push(`\n실매물 호가와 입회 조건 안내 부탁드립니다.`);
+  document.getElementById("qOutput").value = lines.join("\n");
+}
+["qDeal", "qEntity", "qName", "qBudget", "qMemo"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateInquiryText);
+  document.getElementById(id).addEventListener("change", updateInquiryText);
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const ta = document.getElementById("qOutput");
+  const text = ta.value || "";
+  const fallbackSelect = () => {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    showToast("문구를 선택했어요. 복사해서 카톡·문자에 붙여넣으세요!");
+  };
+  if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("문의 문구를 복사했어요. 카톡·문자에 붙여넣으세요!");
+      return;
+    } catch (err) {
+      fallbackSelect();
+      return;
+    }
+  }
+  fallbackSelect();
+});
+
+const CORP_LIST = [
+  { name: "포천 아도니스CC", tier: "t1", badge: "4인 무기명", desc: "경기 북부 · 4인 전원 무기명 (구좌별 확인)" },
+  { name: "이포CC", tier: "t1", badge: "4인 무기명", desc: "여주 · 4인 전원 무기명 (구좌별 확인)" },
+  { name: "솔모로CC", tier: "t1", badge: "4인 무기명", desc: "여주 · 4인 전원 무기명 (구좌별 확인)" },
+  { name: "강남300CC", tier: "t1", badge: "4인 무기명", desc: "광주 · 강남 접근성 우수 · 4인 전원 무기명" },
+  { name: "태광CC", tier: "t1", badge: "4인 무기명", desc: "용인 · 4인 전원 무기명 (구좌별 확인)" },
+  { name: "더시에나서울CC", tier: "t1", badge: "4인 무기명", desc: "광주(구 중부) · 4인 전원 무기명" },
+  { name: "발리오스CC", tier: "t1", badge: "4인 무기명", desc: "화성 · 4인 전원 무기명 (3억/6억 VIP 포함)" },
+  { name: "티클라우드CC", tier: "t1", badge: "4인 무기명", desc: "동두천 · 4인 전원 무기명" },
+  { name: "비에이비스타CC", tier: "t1", badge: "4인 무기명", desc: "이천 · 4인 전원 무기명" },
+  { name: "뉴스프링빌CC", tier: "t1", badge: "4인 무기명", desc: "이천 · 4인 전원 무기명" },
+  { name: "아난티코드CC", tier: "t1", badge: "4인 무기명", desc: "가평 · 4인 전원 무기명" },
+  { name: "엘리시안 강촌CC", tier: "t1", badge: "4인 무기명", desc: "춘천 · 4인 전원 무기명 (VIP 별도)" },
+  { name: "카스카디아CC", tier: "t1", badge: "4인 무기명", desc: "홍천 · 4인 전원 무기명" },
+  { name: "벨라45CC", tier: "t1", badge: "4인 무기명", desc: "횡성 · 4인 전원 무기명" },
+  { name: "세레니티CC", tier: "t1", badge: "4인 무기명", desc: "청주 · 4인 전원 무기명" },
+  { name: "플라자CC 용인", tier: "t1", badge: "4인 무기명", desc: "용인 · 4인 전원 무기명" },
+  { name: "블랙스톤 이천CC", tier: "t2", badge: "조건부 위임", desc: "이천 · 주중 3인 · 주말 2인 위임" },
+  { name: "렉스필드CC", tier: "t2", badge: "조건부 위임", desc: "여주 · 주중 3인 · 주말 1인 위임" },
+  { name: "크리스탈밸리CC", tier: "t2", badge: "조건부 위임", desc: "가평 · 정회원 1 + 무기명 3" },
+  { name: "리베라CC", tier: "t2", badge: "조건부 위임", desc: "화성 · 조건부 위임·혼합형" },
+  { name: "한원CC", tier: "t2", badge: "조건부 위임", desc: "용인 · 조건부 위임·혼합형" },
+  { name: "양평TPC", tier: "t2", badge: "조건부 위임", desc: "양평 · 조건부 위임·혼합형" },
+  { name: "파인스톤CC / 골든베이", tier: "t2", badge: "조건부 위임", desc: "충청권 · 조건부 위임·혼합형" }
+];
+
+let corpFilter = "all";
+function renderCorp() {
+  const grid = document.getElementById("corpGrid");
+  if (!grid) return;
+  const rows = CORP_LIST.filter(x => corpFilter === "all" || x.tier === corpFilter);
+  grid.innerHTML = "";
+  rows.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "corp-card";
+    btn.innerHTML = `
+      <div>
+        <div class="corp-card-name">${item.name}</div>
+        <div class="corp-card-sub">${item.desc}</div>
+      </div>
+      <span class="corp-badge ${item.tier}">${item.badge}</span>
+    `;
+    btn.addEventListener("click", () => {
+      document.getElementById("qDeal").value = "교체 · 시세 문의";
+      document.getElementById("qEntity").value = "법인";
+      document.getElementById("qMemo").value = `${item.name} (${item.badge}) 매물·분양 조건 문의`;
+      switchTab("consult");
+      syncCompareBadges();
+      showToast(`${item.name} 문의 내용을 채워 뒀어요!`);
+    });
+    grid.appendChild(btn);
+  });
+
+  const spGrid = document.getElementById("specialGrid");
+  if (spGrid) {
+    const specials = CLUBS.filter(c => c.kind === "무기명" || /무기|VIP|연회원|선불권/.test(c.name));
+    spGrid.innerHTML = "";
+    specials.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "club-card" + (state.selected.includes(c.id) ? " selected" : "");
+      btn.innerHTML = `
+        <div class="club-head">
+          <div>
+            <div class="club-name">${c.name}</div>
+            <div class="club-meta">${c.region} · ${c.kind}</div>
+          </div>
+          <span class="pick-pill">문의하기</span>
+        </div>
+        ${state.showPrice ? `
+          <div class="price-row">
+            <div class="p-item"><div class="p-lbl">매도호가</div><div class="p-val">${fmtMan(c.ask)}</div></div>
+            <div class="p-item"><div class="p-lbl">매수호가</div><div class="p-val">${fmtMan(c.bid)}</div></div>
+            <div class="p-item"><div class="p-lbl">호가 갭</div><div class="p-val">${(c.ask != null && c.bid != null) ? fmtMan(c.ask - c.bid) : "-"}</div></div>
+          </div>
+        ` : `<div class="p-hidden">시세·실매물 호가는 1:1 상담으로 개별 안내드립니다.</div>`}
+      `;
+      btn.addEventListener("click", () => {
+        document.getElementById("qEntity").value = "법인";
+        document.getElementById("qMemo").value = `${c.name} 실매물·조건 문의`;
+        switchTab("consult");
+        syncCompareBadges();
+        showToast(`${c.name} 문의 내용을 채워 뒀어요!`);
+      });
+      spGrid.appendChild(btn);
+    });
+  }
+}
+
+document.querySelectorAll("#corpFilterChips .chip").forEach(b => {
+  b.addEventListener("click", () => {
+    corpFilter = b.dataset.cf;
+    document.querySelectorAll("#corpFilterChips .chip").forEach(x => x.classList.toggle("active", x.dataset.cf === corpFilter));
+    renderCorp();
+  });
+});
+
+// Init
+syncPriceModeBtn();
+syncCompareBadges();
+renderClubs();
+renderCorp();
+calcAcq();
+calcCap();
+renderDocs();
+updateInquiryText();
+</script>
+</body>
+</html>
